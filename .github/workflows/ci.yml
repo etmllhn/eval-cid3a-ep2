@@ -92,13 +92,8 @@ jobs:
       - name: Build app
         run: npm run build
 
-      - name: debug
-        run: |
-          pwd
-          ls -la
-
       - name: Create artifact
         uses: actions/upload-artifact@v7
         with:
           name: frontend-artifact
-          path: dist/
+          path: dist
