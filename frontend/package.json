@@ -14,7 +14,7 @@
     "audit:ci": "npm audit --audit-level=high"
   },
   "dependencies": {
-    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/typography": "^0.5.4",
     "axios": "^1.13.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -38,6 +38,6 @@
     "jsdom": "^27.0.1",
     "tailwindcss": "^4.1.17",
     "vite": "^7.2.4",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }
