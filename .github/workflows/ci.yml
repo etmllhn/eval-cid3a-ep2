@@ -72,3 +72,5 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: true
+      - name: Install dependencies
+        run: npm i
