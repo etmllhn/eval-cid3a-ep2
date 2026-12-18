@@ -27,6 +27,13 @@ jobs:
         run: |
           pip install pip-audit
           pip-audit -r requirements.txt
+        
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q
+
+      - name: Python Syntax Check
+        run: |
+          python -m py_compile *.py
 
       - name: Prepare backend artifact
         run: |
@@ -40,6 +47,7 @@ jobs:
           name: backend
           path: artifact/backend
           retention-days: 7
+          
 
   frontend:
     name: Frontend (React)
@@ -47,5 +55,39 @@ jobs:
     defaults:
       run:
         working-directory: frontend
-
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test -- --watchAll=false
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Security audit
+        run: npm audit fix --force
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Prepare frontend artifact
+        run: |
+          mkdir -p ../artifact/frontend
+          cp -r build ../artifact/frontend/
+          cp package.json package-lock.json ../artifact/frontend/
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend
+          path: artifact/frontend
+          retention-days: 7
