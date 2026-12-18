@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
 
 jobs:
   backend:
@@ -28,6 +30,23 @@ jobs:
           pip install pip-audit
           pip-audit -r requirements.txt
 
+      # Added steps from here
+      - name: Linting action
+        run: python -m py_compile app.py models.py routes.py make_admin.py
+
+      - name: Execute flake8
+        run: python -m flake8 --select=E,W,F app.py models.py routes.py make_admin.py
+
+      - name: Add .env vars
+        run: |
+          echo "SECRET_KEY=${{ secrets.SECRET_KEY }}" >> .env
+          echo "DATABASE_URI=sqlite:///blog.db" >> .env
+          echo "CORS_ORIGINS=http://localhost:5173" >> .env
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      # To here
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
