@@ -78,3 +78,6 @@ jobs:
         run: npm audit fix
       - name: Execute lint
         run: npm run lint
+
+        env:
+          VITE_API_URL: ${{secrets.VITE_API_URL}}
