@@ -68,3 +68,34 @@ jobs:
         working-directory: frontend
 
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure NodeJS 20.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install depedencies
+        run: nom install
+
+      - name: Execute audit
+        run: npm run audit:ci
+
+      - name: Execute linting
+        run: npm run lint
+
+      - name: Add .env vars
+        run: echo "VITE_API_URL=${{ secrets.VITE_API_URL }}" >> .env
+
+      - name: Execute tests
+        run: npm run test:ci
+
+      - name: Build app
+        run: npm run build
+
+      - name: Create artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-artifact
+          path: /frontend/artifact
