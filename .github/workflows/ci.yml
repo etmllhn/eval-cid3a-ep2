@@ -1,18 +1,27 @@
 name: CI
 
+# déclenche le workflow à chaque push sur la branche feature/workflows
+# Partie 5
 on:
+  push:
+    branches:
+      - feature/workflows
 
 jobs:
   backend:
     name: Backend (Python)
     runs-on: ubuntu-latest
+    # Toutes les commandes run s'exécutent dans le dossier backend
     defaults:
       run:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      # récup le code du repo
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      # installer python 3.12 + en cache les paquet pip
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -20,32 +29,30 @@ jobs:
           cache: "pip"
           cache-dependency-path: backend/requirements.txt
 
+      # installer les dépendances du projet flask, pytest, flake8 etc...
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # créer le fichier .env du secret GitHub SECRET_KEY créer dans Settings > Secrets and variables > Actions
       - name: Create .env file
         run: |
           echo "SECRET_KEY=${{ secrets.SECRET_KEY }}" >> .env
           echo "DATABASE_URI=sqlite:///blog.db" >> .env
           echo "CORS_ORIGINS=http://localhost:5173" >> .env
 
-      - name: Security audit
-        run: |
-          pip install pip-audit
-          pip-audit -r requirements.txt
+      # détecte les erreurs de code
+      - name: Lint with flake8
+        run: python -m flake8 --select=E,W,F app.py models.py routes.py make_admin.py
 
+      # tests unitaires , le job s'arrête si un test échoue
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      # rassemble les fichiers utiles du backend sans le .env
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
-          cp -r *.py requirements.txt migrations instance ../artifact/backend/ 2>/dev/null || true
-          cp -r *.py requirements.txt ../artifact/backend/
-
-      - name: Upload backend artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend
-          path: artifact/backend
-          retention-days: 7
+          cp -r *.py requirements.txt migrations ../artifact/backend/
 
   frontend:
     name: Frontend (React)
