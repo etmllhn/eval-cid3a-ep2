@@ -1,0 +1,51 @@
+name: CI
+
+on:
+
+jobs:
+  backend:
+    name: Backend (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Security audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
+
+      - name: Prepare backend artifact
+        run: |
+          mkdir -p ../artifact/backend
+          cp -r *.py requirements.txt migrations instance ../artifact/backend/ 2>/dev/null || true
+          cp -r *.py requirements.txt ../artifact/backend/
+
+      - name: Upload backend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend
+          path: artifact/backend
+          retention-days: 7
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
