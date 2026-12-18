@@ -33,11 +33,11 @@ jobs:
       
       - name: python syntax check
         run: |
-          py_compile app.py models.py routes.py make_admin.py
+          python -m py_compile app.py models.py routes.py make_admin.py
 
       - name : flake8 check
         run: |
-          flake8 --select=E,W,F app.py models.py routes.py make_admin.py
+          python -m flake8 --select=E,W,F app.py models.py routes.py make_admin.py
 
       - name: add environment secrets
         run: |
