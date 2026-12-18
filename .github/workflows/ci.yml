@@ -47,7 +47,7 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
 
       - name: Prepare backend artifact
         run: |
