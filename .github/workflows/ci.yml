@@ -86,3 +86,14 @@ jobs:
 
       - name: Build app
         run: npm run build
+      - name: Prepare frontend artifact
+        run: |
+          mkdir -p artifact
+          cp -r /dist artifact/dist
+
+      - name: Upload backend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact
+          path: artifact/dist
+          retention-days: 7
