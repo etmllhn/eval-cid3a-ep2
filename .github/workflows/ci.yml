@@ -23,6 +23,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Create .env file
+        run: |
+          echo "SECRET_KEY=${{ secrets.SECRET_KEY }}" >> .env
+          echo "DATABASE_URI=sqlite:///blog.db" >> .env
+          echo "CORS_ORIGINS=http://localhost:5173" >> .env
+
       - name: Security audit
         run: |
           pip install pip-audit
@@ -47,5 +53,7 @@ jobs:
     defaults:
       run:
         working-directory: frontend
-
+  
     steps:
+      - name: Create .env file
+        run: echo "VITE_API_URL=http://localhost:5050" >> .env
