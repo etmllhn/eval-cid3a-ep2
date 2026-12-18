@@ -96,4 +96,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: frontend-artifact
-          path: dist
+          path: /home/runner/work/blog-app-flask-reactjs/blog-app-flask-reactjs/frontend/dist
