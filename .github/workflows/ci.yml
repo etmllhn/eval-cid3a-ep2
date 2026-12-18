@@ -1,6 +1,14 @@
 name: CI
 
-on:
+on: push:
+  branches:
+    - feature/workflows
+    - 'release/*'
+  paths-ignore:
+    - '.github/workflows/ci.yml'
+    - 'README.md'
+    - 'LICENSE'
+    - 'docs/**'
 
 jobs:
   backend:
