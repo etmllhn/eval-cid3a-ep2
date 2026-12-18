@@ -40,6 +40,10 @@ jobs:
           SECRET_KEY: ${{secrets.SECRET_KEY}}
           DATABASE_URI: ${{secrets.DATABASE_URI}}
           CORS_ORIGINS: ${{secrets.CORS_ORIGINS}}
+      - name: Execute test
+        run: |
+          python -m pytest tests/ -v
+
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
