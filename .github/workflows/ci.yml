@@ -1,6 +1,10 @@
 name: CI
 
 on:
+  push:
+    # Pourquoi main? parce que j'ai oublié de faire une branche feature/workflows.
+    branches:
+      - main
 
 jobs:
   backend:
@@ -27,6 +31,24 @@ jobs:
         run: |
           pip install pip-audit
           pip-audit -r requirements.txt
+
+      - name: Python syntax checker
+        run: |
+          python -m py_compile app.py routes.py models.py make_admin.py
+
+      - name: Execute flake8
+        run: |
+          python -m flake8 --select=E,W,F app.py routes.py models.py make_admin.py
+
+      - name: Add the .env file (using GitHub secrets)
+        run: |
+          echo "SECRET_KEY=${{secrets.SECRET_KEY}}" >> .env
+          echo "DATABASE_URI=${{secrets.DATABASE_URI}}" >> .env
+          echo "CORS_ORIGINS=${{secrets.CORS_ORIGINS}}" >> .env
+
+      - name: Launch pytest tests
+        run: |
+          python -m pytest tests/ -v
 
       - name: Prepare backend artifact
         run: |
