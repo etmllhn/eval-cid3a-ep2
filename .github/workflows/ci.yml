@@ -44,6 +44,15 @@ jobs:
           path: artifact/backend
           retention-days: 7
 
+      - name: Check python syntax
+        run: python -m py_compile app.py routes.py models.py make_admin.py
+
+      - name: Run flake8
+        run: python -m flake8 --select=E,W,F app.py routes.py models.py make_admin.py
+
+      - name: Run pytest
+        run: python -m pytest tests/ -v
+
   frontend:
     name: Frontend (React)
     runs-on: ubuntu-latest
