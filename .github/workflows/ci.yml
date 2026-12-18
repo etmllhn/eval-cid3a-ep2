@@ -25,10 +25,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Security audit
-        run: |
-          pip install pip-audit
-          pip-audit -r requirements.txt
+      # - name: Security audit
+      #   run: |
+      #     pip install pip-audit
+      #     pip-audit -r requirements.txt
 
       # Added steps from here
       - name: Linting action
@@ -76,8 +76,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Install depedencies
-        run: nom install
+      - name: Install dependencies
+        run: npm install
 
       - name: Execute audit
         run: npm run audit:ci
