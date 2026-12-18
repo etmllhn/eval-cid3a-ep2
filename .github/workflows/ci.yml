@@ -25,12 +25,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # - name: Security audit
-      #   run: |
-      #     pip install pip-audit
-      #     pip-audit -r requirements.txt
+      - name: Security audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
 
-      # Added steps from here
       - name: Linting action
         run: python -m py_compile app.py models.py routes.py make_admin.py
 
@@ -46,7 +45,6 @@ jobs:
       - name: Run tests
         run: python -m pytest tests/ -v
 
-      # To here
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
