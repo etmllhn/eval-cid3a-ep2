@@ -1,6 +1,8 @@
 name: CI
 
-on:
+on: push:
+  branches:
+    - feature/workflows
 
 jobs:
   backend:
