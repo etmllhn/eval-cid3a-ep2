@@ -1,7 +1,7 @@
 .PHONY: install test lint flake8
 
 install:
-	pip install -r requirements.txt
+	python -m pip install -r requirements.txt
 
 lint:
 	python -m py_compile app.py routes.py models.py make_admin.py
