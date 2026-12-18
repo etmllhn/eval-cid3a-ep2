@@ -71,3 +71,40 @@ jobs:
         working-directory: frontend
 
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: ./
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          npm ci
+
+      - name: Security audit
+        run: |
+          npm run audit:ci
+
+      - name: Verify the linting
+        run: |
+          npm run lint
+
+      - name: Add the .env file (using GitHub secrets)
+        run: |
+          echo "VITE_API_URL=${{secrets.VITE_API_URL}}" > .env
+
+      - name: Launch the tests
+        run: |
+          npm run test:ci
+
+      - name: Prepare frontend artifact
+        run: |
+          npm run build
+
+      - name: Upload the artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend
+          path: artifact/frontend
+          retention-days: 7
