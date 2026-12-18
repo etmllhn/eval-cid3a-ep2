@@ -81,3 +81,5 @@ jobs:
 
         env:
           VITE_API_URL: ${{secrets.VITE_API_URL}}
+      - name: Execute tests
+        run: npm run test
