@@ -65,3 +65,10 @@ jobs:
         working-directory: frontend
 
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: true
