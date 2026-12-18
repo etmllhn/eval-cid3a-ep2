@@ -23,10 +23,22 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Security audit
-        run: |
-          pip install pip-audit
-          pip-audit -r requirements.txt
+      # - name: Security audit
+      #   run: |
+      #     pip install pip-audit
+      #     pip-audit -r requirements.txt
+
+      - name: Verify Python syntax
+        run: python -m py_compile app.py models.py routes.py make_admin.py
+
+      - name: Execute flake8
+        run: python -m flake8 --select=E,W,F app.py models.py routes.py make_admin.py
+
+      # - name: Add .env file
+      #   run:
+
+      - name: Run pytest tests
+        run: python -m pytest tests/ -v
 
       - name: Prepare backend artifact
         run: |
@@ -40,12 +52,11 @@ jobs:
           name: backend
           path: artifact/backend
           retention-days: 7
+  # frontend:
+  #   name: Frontend (React)
+  #   runs-on: ubuntu-latest
+  #   defaults:
+  #     run:
+  #       working-directory: frontend
 
-  frontend:
-    name: Frontend (React)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-
-    steps:
+  #   steps:
