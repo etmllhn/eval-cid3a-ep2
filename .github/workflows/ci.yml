@@ -76,3 +76,5 @@ jobs:
         run: npm i
       - name: Execute audit fix
         run: npm audit fix
+      - name: Execute lint
+        run: npm run lint
