@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Custom base styles */
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans;
+  }
+  
+  h1, h2, h3 {
+    @apply text-slate-900;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .container {
+    @apply max-w-4xl mx-auto px-8 py-8;
+  }
+  
+  .card {
+    @apply bg-white p-6 rounded-lg shadow-sm mb-6;
+  }
+  
+  .btn {
+    @apply bg-blue-600 text-white px-4 py-2 rounded-md font-medium cursor-pointer hover:bg-blue-700 transition-colors;
+  }
+  
+  .btn-warning {
+    @apply bg-yellow-500 hover:bg-yellow-600;
+  }
+  
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 mb-4 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+  
+  .error {
+    @apply text-red-500 text-sm;
+  }
+  
+  .nav-link {
+    @apply ml-4 text-slate-700 font-medium hover:text-blue-600 transition-colors no-underline;
+  }
+  
+  .tag {
+    @apply inline-block bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors;
+  }
+  
+  .tag:hover {
+    @apply bg-blue-600 text-white;
+  }
+  
+  .tag.active {
+    @apply bg-blue-600 text-white;
+  }
+}

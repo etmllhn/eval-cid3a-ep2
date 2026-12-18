@@ -1,0 +1,53 @@
+/* Content styling for rich text display */
+/* This file is imported in PostDetail.jsx */
+
+.post-content {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  hyphens: auto !important;
+  max-width: 100% !important;
+}
+
+.post-content ul {
+  list-style-type: disc !important;
+  list-style-position: inside !important;
+  margin-left: 1rem !important;
+  margin-bottom: 0.5rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.post-content ol {
+  list-style-type: decimal !important;
+  list-style-position: inside !important;
+  margin-left: 1rem !important;
+  margin-bottom: 0.5rem !important;
+  padding-left: 0.5rem !important;
+}
+
+.post-content li {
+  margin-bottom: 0.25rem !important;
+}
+
+.post-content a {
+  color: #2563eb !important;
+  text-decoration: underline !important;
+}
+
+.post-content a:hover {
+  color: #1d4ed8 !important;
+}
+
+.post-content strong {
+  font-weight: 700 !important;
+}
+
+.post-content em {
+  font-style: italic !important;
+}
+
+.post-content p {
+  margin-bottom: 0.75rem !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
