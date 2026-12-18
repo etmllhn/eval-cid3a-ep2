@@ -31,12 +31,9 @@ def create_app():
     db.init_app(app)
     Migrate(app, db)
 
-
-
     # Register blueprints/routes
     from routes import main_bp
     app.register_blueprint(main_bp)
-
     return app
 
 if __name__ == '__main__':
