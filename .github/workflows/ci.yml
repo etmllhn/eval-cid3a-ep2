@@ -30,6 +30,10 @@ jobs:
           pip install pip-audit
           pip-audit -r requirements.txt
 
+      - name: Execute lint
+        run: |
+          python -m py_compile app.py routes.py models.py make_admin.py
+
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
