@@ -31,6 +31,22 @@ jobs:
           pip install pip-audit
           pip-audit -r requirements.txt
 
+      - name: Python Syntax
+        run: |
+          python -m py_compile app.py routes.py models.py make_admin.py
+
+      - name: Flake8 execution
+        run: |
+          python -m flake8 --select=E,W,F app.py routes.py models.py make_admin.py
+
+      - name: Copy environnement file
+        run: |
+          cp .env.example .env
+
+      - name: Run Python tests
+        run: |
+          python -m pytest tests/ -v
+
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
@@ -52,3 +68,11 @@ jobs:
         working-directory: frontend
 
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          python-version: "3.12"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
