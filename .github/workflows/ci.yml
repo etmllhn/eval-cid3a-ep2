@@ -74,3 +74,5 @@ jobs:
           package-manager-cache: true
       - name: Install dependencies
         run: npm i
+      - name: Execute audit fix
+        run: npm audit fix
