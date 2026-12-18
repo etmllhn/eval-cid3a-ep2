@@ -62,5 +62,31 @@ jobs:
         working-directory: frontend
   
     steps:
+      # récup le code source du repo
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # installer nodejs 20 + en cache les paquet npm
+      - name : Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      # installer les dépendance
+      - name: Install dependencies
+        run: npm ci
+
+      # détecte les erreurs de code
+      - name: Lint
+        run: npm run lint
+
+      # créer le fichier .env
       - name: Create .env file
         run: echo "VITE_API_URL=http://localhost:5050" >> .env
+
+      # test unitaire , stop le job si cela echoue
+      - name: Run tests frontend
+        run: npm run test:ci
+      
