@@ -79,7 +79,7 @@ jobs:
         run: npm ci
 
       # détecte les erreurs de code
-      - name: Lint
+      - name: Lint frontend
         run: npm run lint
 
       # créer le fichier .env
