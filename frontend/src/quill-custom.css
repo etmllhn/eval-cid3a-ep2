@@ -1,0 +1,32 @@
+/* Quill Editor Style Overrides */
+/* Must be imported AFTER quill.snow.css */
+
+.ql-container.ql-snow {
+  border: 1px solid #cbd5e1 !important;
+  border-top: none !important;
+  border-bottom-left-radius: 0.5rem !important;
+  border-bottom-right-radius: 0.5rem !important;
+  font-size: 1rem !important;
+  min-height: 300px !important;
+}
+
+.ql-toolbar.ql-snow {
+  border: 1px solid #cbd5e1 !important;
+  border-top-left-radius: 0.5rem !important;
+  border-top-right-radius: 0.5rem !important;
+  background-color: #f8fafc !important;
+}
+
+.ql-editor {
+  min-height: 300px !important;
+  height: auto !important;
+  overflow-y: auto !important;
+}
+
+.ql-container .ql-editor {
+  min-height: 300px !important;
+}
+
+.ql-snow .ql-editor {
+  min-height: 300px !important;
+}
