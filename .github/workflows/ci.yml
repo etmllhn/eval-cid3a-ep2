@@ -84,15 +84,9 @@ jobs:
       - name: Lint frontend
         run: npm run lint
 
-      - name: Prepare frontend artifact
-        run: |
-          mkdir -p ../artifact/frontend
-          cp -r build ../artifact/frontend/
-          cp package.json package-lock.json ../artifact/frontend/
-
       - name: Upload frontend artifact
         uses: actions/upload-artifact@v4
         with:
           name: frontend
-          path: artifact/frontend
+          path: artifact/dist
           retention-days: 7
