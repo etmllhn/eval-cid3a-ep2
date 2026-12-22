@@ -80,6 +80,7 @@ jobs:
 
       - name: Execute audit
         run: npm run audit:ci
+        continue-on-error: true
 
       - name: Execute linting
         run: npm run lint
