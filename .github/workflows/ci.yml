@@ -31,12 +31,12 @@ jobs:
           pip-audit -r requirements.txt
         continue-on-error: true
 
-      - name: Run tests
-         run: python -m pytest tests/ -v
-
       - name: Python Syntax Check
         run: |
           python -m py_compile *.py
+
+      - name: Run tests
+         run: python -m pytest tests/ -v
 
       - name: Prepare backend artifact
         run: |
