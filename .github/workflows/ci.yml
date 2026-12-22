@@ -32,7 +32,6 @@ jobs:
         continue-on-error: true
 
       - name: Run tests
-#        run: pytest --maxfail=1 --disable-warnings -q
          run: python -m pytest tests/ -v
 
       - name: Python Syntax Check
