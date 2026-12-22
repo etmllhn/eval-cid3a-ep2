@@ -7,10 +7,8 @@ import os
 db = SQLAlchemy()
 
 # Upload configuration
-UPLOAD_FOLDER = os.path.join
-(
-    os.path.dirname(os.path.abspath(__file__)
-), 'uploads')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 MAX_CONTENT_LENGTH = 2 * 1024 * 1024  # 2MB
 
