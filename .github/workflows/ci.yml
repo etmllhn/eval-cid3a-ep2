@@ -4,8 +4,7 @@ name: CI
 # Partie 5
 on:
   push:
-    branches:
-      - feature/workflows
+    branches: [ '**' ]
 
 jobs:
   backend:
