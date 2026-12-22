@@ -51,7 +51,8 @@ jobs:
       - name: Prepare backend artifact
         run: |
           mkdir -p ../artifact/backend
-          cp -r *.py requirements.txt migrations ../artifact/backend/
+          cp -r *.py requirements.txt migrations instance ../artifact/backend/ 2>/dev/null || true
+          cp -r *.py requirements.txt ../artifact/backend/
 
   frontend:
     name: Frontend (React)
@@ -88,4 +89,14 @@ jobs:
       # test unitaire , stop le job si cela echoue
       - name: Run tests frontend
         run: npm run test:ci
-      
+
+      - name: Build application
+        run: npm run build
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend
+          path: frontend/dist
+          retention-days: 7
+
