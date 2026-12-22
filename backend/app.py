@@ -7,8 +7,8 @@ import os
 db = SQLAlchemy()
 
 # Upload configuration
-UPLOAD_FOLDER = os.path.join
-(os.path.dirname(os.path.abspath(__file__)), 'uploads')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 MAX_CONTENT_LENGTH = 2 * 1024 * 1024  # 2MB
 
@@ -18,8 +18,9 @@ def create_app():
 
     # Configuration from environment variables
     app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev_secret_key')
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get
-    ('DATABASE_URI', 'sqlite:///blog.db')
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
+        'DATABASE_URI', 'sqlite:///blog.db'
+    )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
     app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
@@ -28,8 +29,9 @@ def create_app():
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
     # Initialize extensions
-    cors_origins = os.environ.get
-    ('CORS_ORIGINS', 'http://localhost:5173').split(',')
+    cors_origins = os.environ.get(
+        'CORS_ORIGINS', 'http://localhost:5173'
+    ).split(',')
     CORS(app, supports_credentials=True, origins=cors_origins)
     db.init_app(app)
     Migrate(app, db)
