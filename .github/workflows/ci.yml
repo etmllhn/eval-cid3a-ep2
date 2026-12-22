@@ -2,8 +2,7 @@ name: CI
 
 on:
   push:
-    branches:
-      - feature/workflows
+    branches: [ '**' ]
 
 jobs:
   backend:
@@ -51,4 +50,4 @@ jobs:
       run:
         working-directory: frontend
 
-    steps:
+#    steps:
