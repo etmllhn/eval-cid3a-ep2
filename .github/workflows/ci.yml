@@ -78,7 +78,7 @@ jobs:
         run: npm run build
 
       - name: Security audit
-        run: npm audit fix --force
+        run: npm run audit:ci
 
       - name: Lint frontend
         run: npm run lint
