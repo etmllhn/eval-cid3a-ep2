@@ -36,7 +36,7 @@ jobs:
           python -m py_compile *.py
 
       - name: Run tests
-         run: python -m pytest tests/ -v
+        run: python -m pytest tests/ -v
 
       - name: Prepare backend artifact
         run: |
