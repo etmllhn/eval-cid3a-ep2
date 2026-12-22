@@ -26,10 +26,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # - name: Security audit
-      #   run: |
-      #     pip install pip-audit
-      #     pip-audit -r requirements.txt
+      - name: Security audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
 
       - name: Execute lint
         run: |
@@ -73,10 +73,13 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: true
+
       - name: Install dependencies
         run: npm i
-      # - name: Execute audit fix
-      #   run: npm audit fix
+      
+      - name: Execute audit fix
+        run: npm audit:ci
+
       - name: Execute lint
         run: npm run lint
 
