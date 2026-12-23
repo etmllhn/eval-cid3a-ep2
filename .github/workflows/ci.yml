@@ -2,8 +2,7 @@ name: CI
 
 on:
   push:
-    branches:
-      feature/workflow
+    branches: [ '**' ]
 
 jobs:
   backend:
